@@ -11,7 +11,7 @@ const leadership = [
   { id: 6, name: 'Muhammed Faye', position: 'Auditor' },
   { id: 7, name: 'Maimuna Sowe', position: 'Assistant Auditor', image: 'maimuna-sowe.jpg.jpeg' },
   { id: 8, name: 'Ebou Joof', position: 'Treasurer', image: 'ebou-joof.jpg.jpeg' },
-  { id: 9, name: 'Ellen Mendy', position: 'Assistant Treasurer', image: 'ellen-mendy.jpg.jpeg' },
+  { id: 9, name: 'Ellen Mendy', position: 'Assistant Treasurer' },
   { id: 10, name: 'Ebrima Faye', position: 'Public Relations Officer' },
   { id: 11, name: 'Rohey Bass', position: 'Assistant Public Relations Officer' },
   { id: 12, name: 'Musa Bah', position: 'Human Resource Officer', image: 'musa-bah.jpg.jpeg' },
@@ -25,7 +25,7 @@ const leadership = [
   { id: 20, name: 'Louie Bass', position: 'Sports Committee Member' },
   { id: 21, name: 'Ebrima Hydara', position: 'Sports Committee Member', image: 'ebrima-hydara.jpg.jpeg' },
   { id: 22, name: 'Abdoulie Sarr', position: 'Sports Committee Member' },
-  { id: 23, name: 'Madline Mendy', position: 'Social Secretary' },
+  { id: 23, name: 'Madline Mendy', position: 'Social Secretary', image: 'ellen-mendy.jpg.jpeg' },
   { id: 24, name: 'Omar Sarr', position: 'Assistant Social Secretary', image: 'omar-sarr.jpg.jpeg' },
 ]
 
