@@ -5,30 +5,31 @@ import './App.css'
 const leadership = [
   { id: 1, name: 'Adam B. Sarr', position: 'Chairperson' },
   { id: 2, name: 'Paul Bass', position: 'President' },
-  { id: 3, name: 'Isatou Touray', position: 'Vice President' },
-  { id: 4, name: 'B Sarjo. Sarr', position: 'Secretary' },
+  { id: 3, name: 'Isatou Touray', position: 'Vice President', image: 'isatou-touray.jpg.jpeg' },
+  { id: 4, name: 'B Sarjo. Sarr', position: 'Secretary', image: 'sarjo-sarr.jpg.jpg' },
   { id: 5, name: 'Amadou S. Jallow', position: 'Assistant Secretary' },
   { id: 6, name: 'Muhammed Faye', position: 'Auditor' },
-  { id: 7, name: 'Maimuna Sowe', position: 'Assistant Auditor' },
-  { id: 8, name: 'Ebou Joof', position: 'Treasurer' },
-  { id: 9, name: 'Ellen Mendy', position: 'Assistant Treasurer' },
+  { id: 7, name: 'Maimuna Sowe', position: 'Assistant Auditor', image: 'maimuna-sowe.jpg.jpeg' },
+  { id: 8, name: 'Ebou Joof', position: 'Treasurer', image: 'ebou-joof.jpg.jpeg' },
+  { id: 9, name: 'Ellen Mendy', position: 'Assistant Treasurer', image: 'ellen-mendy.jpg.jpeg' },
   { id: 10, name: 'Ebrima Faye', position: 'Public Relations Officer' },
   { id: 11, name: 'Rohey Bass', position: 'Assistant Public Relations Officer' },
-  { id: 12, name: 'Musa Bah', position: 'Human Resource Officer' },
-  { id: 13, name: 'Ebrima Kah', position: 'Assistant Human Resource Officer' },
+  { id: 12, name: 'Musa Bah', position: 'Human Resource Officer', image: 'musa-bah.jpg.jpeg' },
+  { id: 13, name: 'Ebrima Kah', position: 'Assistant Human Resource Officer', image: 'ebrima-kah.jpg.jpeg' },
   { id: 14, name: 'Ebrima M. Sarr', position: 'Youth Mobilizer' },
   { id: 15, name: 'Haddy Sowe', position: 'Assistant Youth Mobilizer' },
-  { id: 16, name: 'Adama Jallow', position: 'Organiser' },
+  { id: 16, name: 'Adama Jallow', position: 'Organiser', image: 'adama-jallow.jpg.jpeg' },
   { id: 17, name: 'Amie Sarr', position: 'Assistant Organiser' },
-  { id: 18, name: 'Mariama Jallow', position: 'Sports Committee Member' },
+  { id: 18, name: 'Mariama Jallow', position: 'Sports Committee Member', image: 'mariama-jallow.jpg.jpeg' },
   { id: 19, name: 'Aminata Sarr', position: 'Sports Committee Member' },
   { id: 20, name: 'Louie Bass', position: 'Sports Committee Member' },
-  { id: 21, name: 'Ebrima Hydara', position: 'Sports Committee Member' },
+  { id: 21, name: 'Ebrima Hydara', position: 'Sports Committee Member', image: 'ebrima-hydara.jpg.jpeg' },
   { id: 22, name: 'Abdoulie Sarr', position: 'Sports Committee Member' },
 ]
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [villageSoundOn, setVillageSoundOn] = useState(false)
 
   return (
     <>
@@ -59,6 +60,7 @@ function App() {
 
         <nav id="main-navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+          <a href="#amdallai" onClick={() => setMenuOpen(false)}>Discover Amdallai</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About Us</a>
           <a href="#leadership" onClick={() => setMenuOpen(false)}>Leadership</a>
           <a href="#governance" onClick={() => setMenuOpen(false)}>Governance</a>
@@ -73,6 +75,13 @@ function App() {
       <main>
         {/* HOME / HERO SECTION */}
 <section className="hero" id="home">
+  <img
+    className="hero-background-image"
+    src={`${import.meta.env.BASE_URL}images/amdallai-village.jpg`}
+    alt=""
+    aria-hidden="true"
+    fetchPriority="high"
+  />
   <div className="hero-overlay">
     <div className="hero-content">
 
@@ -92,16 +101,41 @@ function App() {
       </p>
 
       <div className="hero-buttons">
-        <a href="#about" className="hero-button">
-          Discover Our Association
-        </a>
-
         <a href="#programs" className="hero-button secondary-button">
           Explore Our Programs
         </a>
       </div>
 
     </div>
+  </div>
+</section>
+<section className="village-video" id="amdallai">
+  <video
+    className="village-background-video"
+    autoPlay
+    muted={!villageSoundOn}
+    loop
+    playsInline
+    preload="metadata"
+    aria-hidden="true"
+  >
+    <source
+      src={`${import.meta.env.BASE_URL}videos/amdallai-village.mp4.mp4`}
+      type="video/mp4"
+    />
+  </video>
+  <div className="village-video-overlay">
+    <span>OUR HOME, OUR PRIDE</span>
+    <h2>Discover Amdallai</h2>
+    <p>A look at the village we are proud to call home.</p>
+    <button
+      className="village-sound-button"
+      type="button"
+      onClick={() => setVillageSoundOn(!villageSoundOn)}
+      aria-pressed={villageSoundOn}
+    >
+      {villageSoundOn ? 'Mute video' : 'Turn sound on'}
+    </button>
   </div>
 </section>
         {/* ABOUT US SECTION */}
@@ -126,7 +160,6 @@ function App() {
   </div>
 
   <div className="about-values">
-
     {/* HISTORY */}
     <article className="about-card">
       <div className="about-card-icon" aria-hidden="true">H</div>
@@ -229,13 +262,20 @@ function App() {
             {leadership.map((member) => (
               <article className="leader-card" key={member.id}>
                 <div className="leader-avatar">
-                  {member.name
-                    .split(' ')
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((part) => part[0])
-                    .join('')
-                    .toUpperCase()}
+                  {member.image ? (
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/${member.image}`}
+                      alt={member.name}
+                    />
+                  ) : (
+                    member.name
+                      .split(' ')
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((part) => part[0])
+                      .join('')
+                      .toUpperCase()
+                  )}
                 </div>
 
                 <h3>{member.name}</h3>
@@ -665,6 +705,7 @@ function App() {
       <h3>Quick Links</h3>
 
       <a href="#home">Home</a>
+      <a href="#amdallai">Discover Amdallai</a>
       <a href="#about">About Us</a>
       <a href="#leadership">Leadership</a>
       <a href="#governance">Governance</a>
