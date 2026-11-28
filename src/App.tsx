@@ -25,6 +25,8 @@ const leadership = [
   { id: 20, name: 'Louie Bass', position: 'Sports Committee Member' },
   { id: 21, name: 'Ebrima Hydara', position: 'Sports Committee Member', image: 'ebrima-hydara.jpg.jpeg' },
   { id: 22, name: 'Abdoulie Sarr', position: 'Sports Committee Member' },
+  { id: 23, name: 'Madline Mendy', position: 'Social Secretary' },
+  { id: 24, name: 'Omar Sarr', position: 'Assistant Social Secretary', image: 'omar-sarr.jpg.jpeg' },
 ]
 
 function App() {
